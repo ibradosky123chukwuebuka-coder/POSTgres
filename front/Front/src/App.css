@@ -1,0 +1,217 @@
+:root {
+    --bg: #0e0e0e;
+    --surface: #161616;
+    --border: #2a2a2a;
+    --accent: #e8ff47;
+    --text: #e8e8e8;
+    --muted: #666;
+    --row-hover: #1e1e1e;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    min-height: 100vh;
+    padding: 48px 32px;
+}
+
+header {
+    max-width: 860px;
+    margin: 0 auto 40px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+}
+
+.header-left h1 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: -0.5px;
+    color: var(--text);
+}
+
+.header-left h1 span {
+    color: var(--accent);
+}
+
+.header-left p {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 4px;
+    font-family: 'IBM Plex Mono' monospace;
+}
+
+#user-count {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+
+#user-count span {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.search-bar {
+    max-width: 860px;
+    margin: 0 auto 20px;
+}
+
+.search-bar input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--surface);
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.82rem;
+    padding: 10px 16px;
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-bar input::placeholder{color: var(--muted);}
+.search-bar input:focus {border-color: var(--accent);}
+
+.table-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead tr {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+thead th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 14px 20px;
+    text-align: left;
+}
+
+thead th:first-child {width: 60px;}
+
+tbody tr{
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+    animation: fadeIn 03s ease both;
+}
+
+tbody tr:last-child{border-bottom: none;}
+tbody tr:hover{background: var(--row-hover);}
+
+tbody td {
+    padding: 14px 20px;
+    font-size: 0.875rem;
+    font-weight: 300;
+}
+
+.td-id {
+    font-family: 'IBM Plex Mono' monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.td-name{
+    font-weight: 500;
+    color: var(--text);
+}
+
+.td-email {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: #9ab4ff;
+}
+
+
+/*   States   */
+
+.state-row td{
+    text-align: center;
+    padding: 48px 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.spinner {
+    display: inline-block;
+    width: 16px; height: 16px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 3.0s linear infinite;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+.error-dot{
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: #ff5f5f;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+to{
+    transform: rotate(360deg);
+} }
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(6px) ;}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+
+.no-results {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
+    padding: 40px;
+}
+
+footer {
+    max-width: 860px;
+    margin: 24px auto 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+}
+
+.dot {color: var(--accent); margin-right: 4px;}
+
+
+/*bank section*/
+
+.bank_section{
+    max-width: 860px;
+    margin: 45px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between, space-around;
+    border-radius: 6px;
+}

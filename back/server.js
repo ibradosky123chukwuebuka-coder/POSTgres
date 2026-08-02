@@ -1,5 +1,9 @@
 require('dotenv').config();
 
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+
+const JWT_SECRET = 'your_secret_key_here'; // change this!
 const express = require('express');
 const cors = require('cors');
 const{Pool} = require ('pg');
